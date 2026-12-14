@@ -1,0 +1,381 @@
+
+html, body { background: #fff; }
+
+#container {
+  width: 100% !important;
+  max-width: none !important;
+  margin: 0 !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+}
+#header, #nav, #content, #footer, #pjax-container {
+  max-width: none !important;
+}
+#content { padding-left: 24px; padding-right: 24px; }
+table.list, table.form_table { width: 100% !important; }
+
+
+@media (max-width: 768px) {
+  *, *::before, *::after { box-sizing: border-box; }
+  html, body { max-width: 100%; font-size: 15px; }
+
+  #container, #header, #content, #footer, #pjax-container {
+    width: 100% !important;
+    max-width: 100% !important;
+    min-width: 0 !important;
+  }
+  #content { padding: 12px !important; }
+
+  #header {
+    height: auto !important;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 8px 10px 12px !important;
+  }
+  #header #info, #header #logo {
+    position: static !important;
+    float: none !important;
+    margin: 4px 0 !important;
+  }
+  #header #logo img { max-height: 44px; width: auto; }
+
+ 
+  #nav {
+    display: grid !important;
+    grid-auto-flow: column;
+    grid-auto-columns: max-content;
+    grid-template-rows: auto auto;
+    align-items: center;
+    height: auto !important;
+    min-height: 0 !important;
+    width: 100% !important;
+    overflow-x: auto !important;
+    overflow-y: hidden !important;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+  }
+  #nav::-webkit-scrollbar { display: none; }
+  #nav > li { display: contents !important; }
+  #nav > li > a {
+    grid-row: 1;
+    white-space: nowrap !important;
+    padding: 12px 16px !important;
+    height: auto !important;
+  }
+  #nav > li.inactive > ul { display: none !important; }
+  #nav > li.active > ul {
+    grid-row: 2;
+    grid-column: 1 / -1;
+    position: sticky !important;
+    left: 0;
+    width: 100vw !important;
+    display: flex !important;
+    flex-wrap: nowrap !important;
+    overflow-x: auto !important;
+    overflow-y: hidden !important;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+    height: auto !important;
+    margin: 0 !important;
+    padding: 4px 8px !important;
+    background: #fff;
+  }
+  #nav > li.active > ul::-webkit-scrollbar { display: none; }
+  #nav > li.active > ul > li { flex: 0 0 auto; float: none !important; }
+  #nav > li.active > ul > li > a {
+    white-space: nowrap !important;
+    height: auto !important;
+    /* keep room on the left for the icon */
+    padding: 8px 12px 8px 30px !important;
+    background-position: 8px 50% !important;
+    background-repeat: no-repeat !important;
+  }
+
+
+  table.form_table.settings_table,
+  table.form_table.settings_table tbody {
+    display: block !important;
+    width: 100% !important;
+  }
+  table.form_table.settings_table tr {
+    display: flex !important;
+    flex-wrap: wrap;
+    align-items: center;
+    height: auto !important;
+    padding: 8px 0;
+    border-bottom: 1px solid #eef0f3;
+  }
+  table.form_table.settings_table td {
+    display: block !important;
+    flex: 1 1 100%;
+    width: 100% !important;
+    height: auto !important;
+    padding: 4px 10px !important;
+    position: static !important;
+  }
+  table.form_table.settings_table td.required,
+  table.form_table.settings_table td:first-child { font-weight: 600; padding-bottom: 0 !important; }
+  table.form_table.settings_table tr.header,
+  table.form_table.settings_table th {
+    display: block !important;
+    width: 100% !important;
+    padding: 10px !important;
+    margin-top: 14px;
+    background: #f1f5f9;
+    border-radius: 6px;
+  }
+  table.form_table.settings_table input[type=text],
+  table.form_table.settings_table input[type=password],
+  table.form_table.settings_table select,
+  table.form_table.settings_table textarea { width: 100% !important; max-width: 100%; }
+  table.form_table.settings_table input[size="4"] { width: 80px !important; }
+  table.form_table.settings_table .help-tip,
+  table.form_table.settings_table .error {
+    position: static !important;
+    display: inline-block;
+    vertical-align: middle;
+  }
+
+  input[type=text], input[type=password], input[type=email], input[type=tel], select, textarea {
+    max-width: 100%;
+    font-size: 16px;  
+  }
+  #basic_search {
+    height: auto !important;
+    min-height: 0 !important;
+    overflow: visible !important;
+    padding: 10px !important;
+  }
+  #basic_search form { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+  #basic_search input[type=text], #basic_search select { flex: 1 1 140px; min-width: 0; }
+
+
+  #content > .pull-left, #content > .pull-right {
+    float: none !important;
+    width: 100% !important;
+    text-align: left;
+    margin: 6px 0;
+  }
+  #content h2 { margin: 8px 0; }
+
+  table.list {
+    display: block !important;
+    max-width: 100% !important;
+    overflow-x: auto !important;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  
+  #line-chart-here {
+    width: 100% !important;
+    max-width: 100% !important;
+    height: 260px !important;
+    overflow-x: auto !important;
+    overflow-y: hidden !important;
+  }
+  #content .tab_content, #content .tab_content > div {
+    max-width: 100% !important;
+    overflow-x: auto !important;
+  }
+}
+
+
+@media (max-width: 768px) {
+
+  html, body { overflow-x: hidden; }
+
+ 
+  ul.tabs {
+    display: flex !important;
+    flex-wrap: nowrap !important;
+    overflow-x: auto !important;
+    overflow-y: hidden !important;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+    height: auto !important;
+    white-space: nowrap;
+  }
+  ul.tabs::-webkit-scrollbar { display: none; }
+  ul.tabs > li {
+    float: none !important;
+    flex: 0 0 auto;
+    height: auto !important;
+  }
+  ul.tabs > li > a { white-space: nowrap; }
+
+
+  #basic_search {
+    display: flow-root !important;
+    height: auto !important;
+    min-height: 0 !important;
+    overflow: visible !important;
+  }
+  #basic_search form > *,
+  #basic_search .pull-left,
+  #basic_search .pull-right {
+    float: none !important;
+  }
+  #content > h2,
+  #content > .pull-left,
+  #content > .pull-right {
+    clear: both !important;
+  }
+}
+
+@media (max-width: 768px) {
+ 
+  #nav > li.active > ul,
+  #sub_nav {
+    display: flex !important;
+    flex-wrap: nowrap !important;
+    width: 100vw !important;
+    max-width: 100vw !important;
+    min-width: 0 !important;
+    overflow-x: auto !important;
+    overflow-y: hidden !important;
+    -webkit-overflow-scrolling: touch;
+    touch-action: pan-x;
+    scrollbar-width: none;
+    white-space: nowrap !important;
+    padding-right: 24px !important;   
+    box-sizing: border-box;
+  }
+  #nav > li.active > ul::-webkit-scrollbar,
+  #sub_nav::-webkit-scrollbar { display: none; }
+
+  #nav > li.active > ul > li,
+  #sub_nav > li {
+    flex: 0 0 auto !important;
+    float: none !important;
+  }
+}
+
+@media (max-width: 768px) {
+ 
+  #basic_search {
+    float: none !important;
+    position: relative !important;
+    display: block !important;
+    height: auto !important;
+    min-height: 0 !important;
+    max-height: none !important;
+    overflow: visible !important;
+    margin-bottom: 14px !important;
+    padding: 10px !important;
+  }
+  #basic_search form {
+    display: flex !important;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+    height: auto !important;
+    position: static !important;
+  }
+  #basic_search form > * {
+    float: none !important;
+    position: static !important;
+    margin: 0 !important;
+  }
+  #basic_search input[type=text],
+  #basic_search select { flex: 1 1 140px; min-width: 0; max-width: 100%; }
+
+
+  #basic_search ~ .pull-left,
+  #basic_search ~ .pull-right,
+  #basic_search ~ h2 {
+    float: none !important;
+    clear: both !important;
+    position: static !important;
+    width: 100% !important;
+    margin: 10px 0 !important;
+    text-align: left !important;
+  }
+}
+
+@media (max-width: 768px) {
+  #basic_search { margin: 0 0 14px 0 !important; }
+
+
+  
+  #content > h2,
+  #content > .pull-left,
+  #content > .pull-right,
+  #content > form,
+  #content > div:not(#basic_search):not(#pjax-container) {
+    float: none !important;
+    clear: both !important;
+    position: static !important;
+    margin-top: 10px !important;
+  }
+}
+
+@media (max-width: 768px) {
+  #basic_search {
+    overflow: visible !important;
+    white-space: normal !important;
+  }
+
+  #basic_search:not(:has(input[name="query"])) {
+    overflow-x: auto !important;
+    overflow-y: hidden !important;
+    -webkit-overflow-scrolling: touch;
+    touch-action: pan-x;
+    scrollbar-width: none;
+    white-space: nowrap !important;
+  }
+
+
+  .dialog,
+  div.dialog,
+  #popup,
+  .ui-dialog {
+    width: 96vw !important;
+    max-width: 96vw !important;
+    min-width: 0 !important;
+    left: 2vw !important;
+    right: auto !important;
+    margin-left: 0 !important;
+    margin-right: 0 !important;
+    box-sizing: border-box;
+    max-height: 90vh;
+    overflow-y: auto !important;
+    overflow-x: hidden !important;
+  }
+  .dialog *,
+  .ui-dialog * { max-width: 100%; }
+  .dialog table,
+  .dialog tbody,
+  .dialog tr,
+  .dialog td,
+  .dialog th {
+    width: auto !important;
+    min-width: 0 !important;
+  }
+  .dialog input[type=text],
+  .dialog select,
+  .dialog textarea { width: 100% !important; box-sizing: border-box; }
+}
+
+@media (max-width: 768px) {
+
+  .dialog#popup,
+  .dialog,
+  .ui-dialog {
+    top: 4vh !important;
+    max-height: 92vh !important;
+    overflow-y: auto !important;
+  }
+
+  .action-dropdown {
+    max-width: calc(100vw - 16px) !important;
+  }
+  .action-dropdown ul {
+    min-width: 0 !important;
+    max-width: calc(100vw - 16px) !important;
+    white-space: normal;
+  }
+
+  
+}
